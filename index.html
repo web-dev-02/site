@@ -1,0 +1,586 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <!-- Автор и разработчик сайта: Игорь Казаков | Telegram: @igor_k95 | https://t.me/igor_k95 -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0f19">
+  <meta name="description" content="Игорь Казаков — разработчик сайтов для бизнеса в Салавате и по всей России. Примеры работ, интерактивные калькуляторы, онлайн-запись и заявки в мессенджеры.">
+  <title>Игорь Казаков — разработка сайтов для бизнеса</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e2036'/%3E%3Cpath d='M16 15v34m13-34v34m17-34L30 32l18 17' fill='none' stroke='%2338bdf8' stroke-width='5'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Montserrat:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+  <script defer src="https://cdn.tailwindcss.com/3.4.17" onload="tailwind.config = { corePlugins: { preflight: false } }"></script>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b0f19; --panel: #111827; --line: #ffffff19; --text: #f9fafb;
+      --muted: #a4afbf; --blue: #38bdf8; --green: #10b981;
+      --heading: Montserrat, Inter, Arial, sans-serif;
+      --mono: ui-monospace, Consolas, monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box }
+    html { scroll-behavior: smooth; scroll-padding-top: 6rem }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 400 1rem/1.6 Inter, Arial, sans-serif; -webkit-font-smoothing: antialiased }
+    a { color: inherit; text-decoration: none }
+    button, input { font: inherit }
+    button { cursor: pointer; color: inherit }
+    button, input, a { -webkit-tap-highlight-color: transparent }
+    button { background: none; border: 0 }
+    button:disabled { cursor: default }
+    img, canvas, svg { display: block }
+    [hidden] { display: none !important }
+    h1, h2, h3, p, figure, fieldset { margin: 0 }
+    h1, h2, h3 { font-family: var(--heading); font-weight: 700 }
+    h2 { font-size: clamp(1.85rem, 3.2vw, 2.85rem); line-height: 1.14; letter-spacing: -.052em }
+    h3 { line-height: 1.32; letter-spacing: -.035em }
+    ::selection { background: #167da7; color: white }
+    :focus-visible { outline: 2px solid #67d6ff; outline-offset: 4px }
+    .wrap { width: min(1240px, calc(100% - clamp(40px, 9.2vw, 152px))); margin-inline: auto }
+    .icon { display: inline-block; flex: 0 0 auto; width: 1.2em; height: 1.2em; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; vertical-align: middle }
+    .symbols { position: absolute; width: 0; height: 0; overflow: hidden }
+    .skip { position: fixed; z-index: 20; left: 1rem; top: -6rem; padding: .6rem 1rem; background: var(--panel); border: 1px solid var(--blue); border-radius: .5rem }
+    .skip:focus { top: .6rem }
+    .site-head { position: sticky; top: 0; z-index: 8; background: #0b0f19ee; border-bottom: 1px solid var(--line); backdrop-filter: blur(16px) }
+    .head-row, .brand, .nav, .head-actions, .actions, .status, .btn, .pills, .contact-link, .section-label { display: flex; align-items: center }
+    .head-row { min-height: 76px; justify-content: space-between; gap: 1.3rem }
+    .brand { gap: .75rem; flex: 0 0 auto }
+    .monogram { width: 43px; height: 43px; display: grid; place-items: center; border: 1px solid #36b9fa6b; border-radius: 12px; color: #62caff; font: 800 1.25rem/1 var(--heading); letter-spacing: -.11em; padding-right: .11em; background: linear-gradient(145deg,#193751,#0e1a2c); box-shadow: inset 0 0 14px #2caff710 }
+    .brand b { font: 700 1.04rem/1.2 var(--heading); letter-spacing: -.04em }
+    .brand small { display: block; color: var(--muted); font-size: .75rem; line-height: 1.5 }
+    .nav { gap: clamp(.85rem, 1.65vw, 1.7rem) }
+    .nav a { color: #c1c8d3; font-size: .875rem; white-space: nowrap }
+    .nav a:hover, .footer a:hover { color: var(--blue) }
+    .head-actions { gap: clamp(.75rem, 1.8vw, 1.65rem) }
+    .status { gap: .52rem; white-space: nowrap; color: #b7c8c4; font-size: .8rem }
+    .status i { width: 7px; height: 7px; background: var(--green); border-radius: 50%; box-shadow: 0 0 0 4px #10b98112; animation: pulse 3s ease-in-out infinite }
+    @keyframes pulse { 50% { box-shadow: 0 0 0 5px #10b98129 } }
+    .btn { display: inline-flex; gap: .62rem; justify-content: center; min-height: 46px; padding: .73rem 1.13rem; border: 1px solid transparent; border-radius: 9px; font-size: .91rem; font-weight: 650; line-height: 1.35; transition: background .16s, border-color .16s, transform .16s }
+    .btn:hover { transform: translateY(-2px) }
+    .btn-primary { background: linear-gradient(115deg,#25bbfa,#0ea5e9); color: #042035; border-color: #57c9ff; box-shadow: 0 4px 24px #0798d521 }
+    .btn-primary:hover { background: #63d1ff }
+    .btn-outline { background: #141c2a; border-color: #344052; color: #e8eef6 }
+    .btn-outline:hover { background: #1b293b; border-color: #52718d }
+    .btn-small { min-height: 39px; padding: .58rem .94rem; font-size: .84rem }
+    .menu-toggle { width: 42px; height: 42px; display: none; place-items: center; border: 1px solid var(--line); border-radius: 9px }
+    .mobile-nav { padding-block: .4rem 1rem; border-top: 1px solid var(--line) }
+    .mobile-nav a { display: block; padding: .65rem 0 }
+    .hero { position: relative; overflow: hidden; isolation: isolate; background: radial-gradient(ellipse at 79% 44%,#1233515c,transparent 46%), var(--bg) }
+    .hero::before { content: ''; position: absolute; top: 0; bottom: 0; right: 0; z-index: -1; width: 63%; background-image: linear-gradient(#6ba7cf11 1px,transparent 1px),linear-gradient(90deg,#6ba7cf11 1px,transparent 1px); background-size: 46px 46px; mask-image: radial-gradient(ellipse at 60% 48%,black,transparent 73%) }
+    .hero-main { display: grid; grid-template-columns: minmax(0,1.52fr) minmax(0,1fr); align-items: center; gap: clamp(1.3rem,3.8vw,4.5rem); padding-block: clamp(2.7rem,4.3vw,4rem) clamp(2.5rem,3.8vw,3.6rem) }
+    .hero-badge { display: inline-flex; gap: .5rem; align-items: center; padding: .35rem .72rem; color: #8cdaff; background: #0e2538; border: 1px solid #23506a; border-radius: 100px; font-size: .76rem; font-weight: 550; line-height: 1.45 }
+    .hero-badge .icon { width: 15px; height: 15px }
+    h1 { margin: 1.25rem 0 .95rem; font-size: clamp(2.55rem,4.55vw,4.35rem); font-weight: 800; line-height: 1.035; letter-spacing: -.063em }
+    h1 .line { display: block }
+    .blue-type { color: var(--blue); background: linear-gradient(105deg,#26adf1,#66dcff); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent }
+    .h1-detail { display: block; margin-top: .68rem; font: 500 clamp(1.07rem,1.53vw,1.42rem)/1.4 Inter,Arial,sans-serif; letter-spacing: -.037em; color: #dee6f1 }
+    .hero-copy { max-width: 630px; color: var(--muted); line-height: 1.65; font-size: clamp(.98rem,1.17vw,1.09rem) }
+    .actions { flex-wrap: wrap; gap: .72rem; margin-top: 1.45rem }
+    .portrait-stage { display: grid; place-items: center; position: relative; padding-inline: 1.4rem; isolation: isolate }
+    .portrait-stage::before, .portrait-stage::after { content: ''; position: absolute; z-index: -1; border-radius: 50%; width: 113%; aspect-ratio: 1; border: 1px dashed #52baf625 }
+    .portrait-stage::after { width: 96%; border: 1px solid #52baf61c; background: radial-gradient(circle,#126aa936,transparent 70%) }
+    .portrait-frame { position: relative; width: min(100%, 337px); aspect-ratio: 3 / 4 }
+    .portrait-card { position: absolute; inset: 0; border-radius: 19px; border: 1px solid #ffffff27; overflow: hidden; background: #111827; box-shadow: 0 24px 60px #01081266, 0 0 45px #058fe414 }
+    .portrait-card img { width: 100%; height: 100%; object-fit: cover; object-position: top }
+    .portrait-card::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(0deg,#071421b0,transparent 28%),linear-gradient(120deg,#4abafb08,transparent 45%) }
+    .corner { position: absolute; width: 33px; height: 33px; pointer-events: none; border-color: #46c0ff; border-style: solid; opacity: .8; border-width: 0 }
+    .corner-tl { left: -7px; top: -7px; border-width: 2px 0 0 2px; border-top-left-radius: 22px }
+    .corner-br { right: -7px; bottom: -7px; border-width: 0 2px 2px 0; border-bottom-right-radius: 22px }
+    .profile-location, .profile-caption { position: absolute; display: flex; align-items: center; backdrop-filter: blur(14px) }
+    .profile-location { top: .95rem; right: .95rem; gap: .32rem; padding: .28rem .56rem; border: 1px solid #ffffff24; background: #0a1626bc; border-radius: 100px; color: #d3dfed; font-size: .75rem }
+    .profile-location .icon { color: #75d1ff }
+    .profile-caption { bottom: 1.1rem; left: -1.15rem; gap: .7rem; border: 1px solid #7094b857; background: linear-gradient(110deg,#192b40ef,#101d30e8); border-radius: 11px; padding: .7rem .95rem; box-shadow: 0 8px 26px #0005 }
+    .profile-code { width: 36px; height: 36px; display: grid; place-items: center; background: #16344a; border: 1px solid #2a5673; border-radius: 8px; color: var(--blue) }
+    .profile-caption b, .profile-caption small { display: block }
+    .profile-caption b { font: 700 .96rem/1.45 var(--heading); letter-spacing: -.035em }
+    .profile-caption small { color: #b5c3d2; font-size: .75rem }
+    .project-stamp { display: inline-flex; align-items: center; gap: .45rem; color: #9eafbf; margin: 1.05rem 0 0; font: .75rem/1.4 var(--mono) }
+    .project-stamp::before { content: ''; width: 14px; height: 1px; background: #36b9fa }
+    .trust-row { display: grid; grid-template-columns: repeat(3,1fr); padding-block: 1.04rem; border-block: 1px solid var(--line) }
+    .trust { display: flex; gap: .8rem; align-items: center; justify-content: center; color: #d1d9e6; line-height: 1.38; font-size: .89rem; font-weight: 500 }
+    .trust + .trust { border-left: 1px solid var(--line) }
+    .trust > .icon { color: var(--blue); width: 21px; height: 21px }
+    .section { padding-block: clamp(3.2rem,5.3vw,5.2rem) }
+    .section-label { gap: .62rem; margin-bottom: .67rem; font: 600 .775rem/1.4 var(--mono); color: #68cfff; letter-spacing: .11em; text-transform: uppercase }
+    .section-label::before { content: ''; width: 24px; height: 2px; background: #24b7f4 }
+    .portfolio-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.65rem }
+    .pills { flex-wrap: wrap; gap: .38rem }
+    .pill { font-size: .83rem; font-weight: 550; line-height: 1.35; padding: .54rem .79rem; border: 1px solid #2b3646; background: #101724; border-radius: 30px; color: #b9c3d1; transition: color .18s, background .18s }
+    .pill:hover { color: white; border-color: #4a6378 }
+    .pill[aria-pressed=true] { border-color: #2187b4; background: #0f3045; color: #73d5ff }
+    .projects, .feature-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1.05rem }
+    .project { overflow: hidden; border-radius: 14px; border: 1px solid #ffffff20; background: var(--panel); transition: border-color .2s, transform .2s, box-shadow .2s }
+    .project:hover, .project:focus-within { border-color: #3a647c; box-shadow: 0 10px 24px #0106114d; transform: translateY(-3px) }
+    .browser-bar { height: 24px; padding: 0 .72rem; display: flex; align-items: center; gap: .55rem; background: #182232; color: #a4b1c2; font: .75rem/1 var(--mono); overflow: hidden; white-space: nowrap }
+    .window-dots { width: 26px; height: 6px; flex: 0 0 auto; background: radial-gradient(circle at 3px 3px,#748194 2.4px,transparent 3px),radial-gradient(circle at 12px 3px,#5a687c 2.4px,transparent 3px),radial-gradient(circle at 21px 3px,#425167 2.4px,transparent 3px) }
+    .shot { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #0b111c }
+    .shot img { width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 34% top }
+    .shot-magma img { height: 120%; object-position: 23% top }
+    .shot-muzloft img { height: 157%; object-position: 12% top }
+    .project-body { padding: 1.04rem 1.15rem 1.12rem }
+    .project-type { color: #a4b5c8; font-size: .77rem; font-weight: 500 }
+    .project h3 { font-size: clamp(1.06rem,1.45vw,1.27rem); margin: .28rem 0 .82rem }
+    .project-link { display: inline-flex; align-items: center; gap: .36rem; font-size: .87rem; font-weight: 600; color: #65ceff; padding: .17rem 0 }
+    .project-link::after { content: '↗'; font-size: 1rem }
+    .project-link:hover { text-decoration: underline; text-underline-offset: .23em }
+    .art { display: grid; place-content: center; text-align: center; isolation: isolate }
+    .art > span { position: relative; z-index: 1; display: block }
+    .art .art-title { font-weight: 700; line-height: 1.12; letter-spacing: -.055em; font-size: clamp(1.8rem,3vw,3rem) }
+    .art .art-sub { margin-top: .32rem; font: 500 .75rem/1.3 Inter,sans-serif; letter-spacing: .11em; text-transform: uppercase }
+    .art-berloga { background: radial-gradient(ellipse at top,#344941,#101c19); color: #f1e8cc }
+    .art-berloga .art-title { font-family: Georgia,serif; letter-spacing: .05em }
+    .landscape { position: absolute; inset: 0; width: 100%; height: 100%; color: #9bb59b; opacity: .33; z-index: -1 }
+    .art-symbol { width: 2rem; height: 2rem; margin: 0 auto .47rem; color: inherit }
+    .art-banya { color: #ffebcf; background: repeating-radial-gradient(ellipse at 96% 120%,transparent 0 15px,#efb27b20 16px 17px,transparent 18px 26px),linear-gradient(120deg,#4d2922,#814b37) }
+    .art-banya .art-title { font-family: Georgia,serif; font-weight: 500; font-style: italic }
+    .art-med { color: #144b50; background: radial-gradient(circle at 95% 0,#abdcd3,transparent 58%),#dff4e9 }
+    .art-med::before, .art-med::after { content: '+'; position: absolute; color: #458f8020; font: 700 8rem/1 Arial; transform: rotate(-12deg); z-index: -1 }
+    .art-med::before { left: -1.2rem; top: -1.6rem }.art-med::after { right: -.6rem; bottom: -2.5rem }
+    .soft-section { border-block: 1px solid var(--line); background: linear-gradient(180deg,#0e1521,#0c121d) }
+    .showcase { display: grid; grid-template-columns: .93fr 1.07fr; border: 1px solid #29415b; border-radius: 17px; overflow: hidden; background: linear-gradient(120deg,#16263a,#111b2b 60%); margin: 1.8rem 0 1.05rem }
+    .show-copy { align-self: center; padding: clamp(1.35rem,3vw,3rem) }
+    .show-copy h3 { max-width: 25ch; font-size: clamp(1.38rem,2.4vw,2.08rem); line-height: 1.2 }
+    .show-copy p, .feature p, .step p, .contact-intro { color: var(--muted) }
+    .show-copy p { margin: .8rem 0 1.15rem; max-width: 41ch }
+    .show-visual { position: relative; display: grid; place-items: center; width: 100%; padding: 1.5rem 1.8rem; overflow: hidden; background-color: #152030; background-image: radial-gradient(#8dbce432 1px, transparent 1px),radial-gradient(ellipse at 50% 100%,#244461,transparent 80%); background-size: 14px 14px,100% 100%; cursor: zoom-in }
+    .show-visual canvas { border: 1px solid #ffffff23; border-radius: 9px; width: 100%; height: auto; box-shadow: 0 10px 30px #0006; transition: transform .2s }
+    .show-visual:hover canvas { transform: scale(1.018) }
+    .feature { background: #111a28; border: 1px solid var(--line); border-radius: 13px; padding: 1.4rem }
+    .tile-icon { width: 40px; height: 40px; display: grid; place-items: center; margin-bottom: .95rem; color: #68cfff; background: #112d43; border: 1px solid #25465e; border-radius: 10px }
+    .feature h3 { font-size: 1.04rem; margin-bottom: .55rem }
+    .feature p, .step p { font-size: .94rem; line-height: 1.57 }
+    .steps { display: grid; grid-template-columns: repeat(4,1fr); gap: 1.2rem; padding: 0; margin: 2rem 0 0; list-style: none }
+    .step { position: relative }
+    .step::before { content: ''; position: absolute; top: 19px; left: 48px; right: -.55rem; height: 1px; background: linear-gradient(90deg,#29506b,#263246) }
+    .step:last-child::before { display: none }
+    .step-n { display: inline-grid; place-items: center; width: 39px; height: 39px; border-radius: 50%; border: 1px solid #2e5a74; background: #102b3e; color: #70d2ff; font: 600 .94rem var(--mono) }
+    .step h3 { margin: .95rem 0 .48rem; font-size: 1.1rem }
+    .contact-grid { display: grid; grid-template-columns: .85fr 1.15fr; align-items: start; gap: clamp(2.1rem,5vw,5.5rem) }
+    .contact-intro { max-width: 40ch; margin: .9rem 0 1.35rem }
+    .contact-link { width: fit-content; gap: .7rem; margin: .65rem 0; font-weight: 600 }
+    .contact-link .icon { color: #63caff }
+    .contact-link:hover { color: #8edaff }
+    .place { display: flex; gap: .65rem; align-items: start; color: var(--muted); font-size: .91rem; margin-top: 1.25rem }
+    .place .icon { margin-top: .18rem }
+    .form { padding: clamp(1.1rem,2.5vw,2rem); background: var(--panel); border: 1px solid #2b394b; border-radius: 15px }
+    .form h3 { margin: 0 0 1.15rem; font-size: 1.25rem }
+    .fields { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem }
+    .fields label, .form legend { display: block; font-size: .87rem; font-weight: 600; color: #d5deea }
+    .fields input { display: block; margin-top: .35rem; padding: .65rem .78rem; min-height: 44px; width: 100%; min-width: 0; border: 1px solid #364357; background: #0d1421; color: white; border-radius: 7px; font-weight: 400 }
+    .fields input::placeholder { color: #8290a4 }
+    .form fieldset { min-width: 0; margin: 1.1rem 0 0; padding: 0; border: 0 }
+    .form legend { padding: 0; margin-bottom: .55rem }
+    .checks { display: flex; flex-wrap: wrap; gap: .45rem }
+    .choice { cursor: pointer; position: relative }
+    .choice input, .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0 }
+    .choice span { display: inline-flex; align-items: center; gap: .36rem; padding: .37rem .65rem; border: 1px solid #354253; border-radius: 7px; color: #c4cfdd; font-size: .82rem }
+    .choice span::before { content: '+'; color: #90a4b8 }
+    .choice input:checked + span { background: #103449; color: #80d8ff; border-color: #307da2 }
+    .choice input:checked + span::before { content: '✓'; color: #72d3ff }
+    .choice input:focus-visible + span { outline: 2px solid var(--blue); outline-offset: 2px }
+    .form .actions { margin-top: 1.25rem }
+    .form .btn { font-size: .85rem }
+    .footer { padding: 1.3rem 0; color: #96a4b7; font-size: .83rem; text-align: center }
+    .footer span { padding: 0 .35rem }
+    dialog { position: fixed; inset: 0; padding: 0; margin: auto; width: min(830px,calc(100% - 32px)); max-height: 93vh; border: 1px solid #435469; border-radius: 15px; background: #101827; box-shadow: 0 32px 80px #0008; color: var(--text) }
+    dialog::backdrop { background: #030811db; backdrop-filter: blur(6px) }
+    body.dialog-open { overflow: hidden }
+    .dialog-head { display: flex; align-items: center; justify-content: space-between; gap: .7rem; padding: .75rem 1rem }
+    .dialog-head h2 { font-size: 1.03rem; letter-spacing: -.02em }
+    .dialog-head button { display: grid; place-items: center; width: 39px; height: 39px; padding: 0; border: 1px solid #344357; border-radius: 8px }
+    dialog canvas { width: 100%; height: auto }
+    .fallback { padding: 1.2rem; color: var(--muted); font-size: .9rem }
+    @media (max-width: 1100px) {
+      .head-actions .status { display: none }
+      .portfolio-heading { align-items: flex-start; flex-direction: column }
+      .hero-main { grid-template-columns: minmax(0,1.5fr) minmax(0,1fr); gap: 1.2rem }
+      .portrait-stage { padding-inline: 1.1rem }
+    }
+    @media (max-width: 820px) {
+      html { scroll-padding-top: 5rem }
+      .head-row { min-height: 65px }
+      .nav { display: none }
+      .menu-toggle { display: grid }
+      .head-actions .status { display: flex }
+      .hero-main { grid-template-columns: minmax(0,1.35fr) minmax(0,.9fr) }
+      h1 { font-size: clamp(2.3rem,5.6vw,2.95rem) }
+      .hero-copy { font-size: 1rem }
+      .hero .actions { align-items: stretch }
+      .trust { font-size: .8rem; padding-inline: .5rem; gap: .47rem }
+      .projects, .feature-grid { grid-template-columns: repeat(2,minmax(0,1fr)) }
+      .steps { grid-template-columns: repeat(2,1fr); row-gap: 1.6rem }
+      .step:nth-child(2)::before { display: none }
+      .contact-grid { grid-template-columns: 1fr 1.4fr; gap: 1.15rem }
+      .fields { grid-template-columns: 1fr }
+    }
+    @media (max-width: 650px) {
+      .wrap { width: calc(100% - 36px) }
+      .head-actions .status, .head-actions > .btn { display: none }
+      .head-row { min-height: 62px }
+      .monogram { width: 37px; height: 37px; border-radius: 9px }
+      .hero-main { grid-template-columns: 1fr; padding-block: 2.3rem 1.7rem; gap: 2.2rem }
+      .hero-badge { font-size: .75rem; border-radius: 12px; max-width: 100% }
+      h1 { font-size: clamp(2.35rem,8.85vw,3.4rem); margin-top: 1.02rem }
+      .h1-detail { font-size: 1.09rem; max-width: 38ch }
+      .hero-copy { max-width: 55ch }
+      .hero .actions { gap: .55rem }
+      .hero .btn { padding-inline: .86rem; font-size: .86rem }
+      .portrait-frame { width: min(73vw,295px) }
+      .portrait-stage { width: min(100%,390px); justify-self: center }
+      .trust-row { grid-template-columns: 1fr; padding-block: .9rem; gap: .78rem }
+      .trust { justify-content: flex-start; font-size: .9rem; padding: 0; gap: .7rem }
+      .trust + .trust { border-left: 0 }
+      .projects, .showcase, .contact-grid { grid-template-columns: 1fr }
+      .show-visual { padding: 1rem }
+      .section { padding-block: 2.9rem }
+      .feature-grid { grid-template-columns: 1fr }
+      .feature { padding: 1.17rem }
+      .art .art-title { font-size: 2.4rem }
+      .contact-grid { gap: 1.7rem }
+      .footer span { padding: 0 .1rem }
+    }
+    @media (max-width: 420px) {
+      .hero .actions > .btn, .form .actions > .btn { flex: 1 1 100% }
+      .steps { grid-template-columns: 1fr; gap: 1.25rem }
+      .step { padding-left: 53px }
+      .step .step-n { position: absolute; left: 0; top: 0 }
+      .step h3 { margin: 0 0 .3rem }
+      .step::before { display: none }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; scroll-behavior: auto !important; transition: none !important }
+    }
+  </style>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-telegram" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M21.5 3.4c.6-.25 1.15.16 1 .94l-3.23 15.9c-.23 1.12-.88 1.4-1.79.87l-4.92-3.63-2.37 2.28c-.26.26-.47.48-.96.48l.35-5.01 9.12-8.25c.4-.35-.08-.55-.61-.2L6.82 13.9l-4.86-1.52c-1.05-.33-1.07-1.06.22-1.57z"/></symbol>
+    <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M20.7 11.6a8.8 8.8 0 0 1-13.2 7.6L3 20.5l1.2-4.6a8.8 8.8 0 1 1 16.5-4.3Z"/><path d="M8.2 7.7c.5-.5 1 .2 1.5 1.3.2.5-.2.9-.5 1.2.6 1.5 1.8 2.7 3.5 3.4.5-.5.8-1.2 1.3-1 .9.3 2.2 1 2.1 1.5-.2 1.2-1.1 1.6-2.1 1.5-3.5-.4-7.5-4.2-7-6.7.1-.6.7-1 .9-1.2Z"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-13-2 16"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m12 2 8 3v6c0 5-3.5 8.5-8 11-4.5-2.5-8-6-8-11V5l8-3Z"/><path d="m8.5 11.7 2.4 2.4 4.7-5"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v15m-6-6 6 6 6-6"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M19.2 9c0 5.2-7.2 12.2-7.2 12.2S4.8 14.2 4.8 9a7.2 7.2 0 1 1 14.4 0Z"/><circle cx="12" cy="9" r="2.3"/></symbol>
+    <symbol id="i-server" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h.1M7 17.5h.1m8-11h3m-3 11h3"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M14 13H7l-4 3V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v5a3 3 0 0 1-3 3Z"/><path d="M8 16v1a2 2 0 0 0 2 2h7l4 3V10a2 2 0 0 0-2-2"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+    <symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.8"/><path d="m16 16 5 5M7.5 10.5h6m-3-3v6"/></symbol>
+    <symbol id="i-devices" viewBox="0 0 24 24"><path d="M13 18H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2M9 18v3m-4 0h8"/><rect x="15" y="9" width="7" height="12" rx="1.5"/></symbol>
+    <symbol id="i-calc" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M7.5 6h9M8 11h1m5 0h2m-8 4h1m5 0h2m-8 4h1m5 0h2"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-13 5 2.5 2.5L16 13"/></symbol>
+    <symbol id="i-table" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14h18M9 9v11"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="m6 3 3 4-2 2c1.2 3.1 4.4 6.1 7.7 7.5l2-2 4.3 3c-1 3.5-3 4-5.8 3C9.2 18.4 4.3 13.5 2.9 7.3 2.5 5.4 3.4 3.8 6 3Z"/></symbol>
+    <symbol id="i-tree" viewBox="0 0 24 24"><path d="m12 2-6 8h3l-5 7h6v4h4v-4h6l-5-7h3Z"/></symbol>
+    <symbol id="i-steam" viewBox="0 0 24 24"><path d="M4 17h16m-14 3h12M7 14c3-4-3-5 0-9m5 9c3-4-3-5 0-10m5 10c3-4-3-5 0-9"/></symbol>
+    <symbol id="i-med" viewBox="0 0 24 24"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6Z"/></symbol>
+  </svg>
+  <a class="skip" href="#main">К содержанию</a>
+  <header class="site-head">
+    <div class="wrap head-row">
+      <a class="brand" href="#main" aria-label="Игорь Казаков — в начало"><span class="monogram" aria-hidden="true">IK</span><span><b>Игорь Казаков</b><small>Разработка сайтов под ключ</small></span></a>
+      <nav class="nav" aria-label="Главная навигация"><a href="#portfolio">Портфолио</a><a href="#solutions">Возможности</a><a href="#process">Как я работаю</a><a href="#contacts">Контакты</a></nav>
+      <div class="head-actions"><span class="status"><i aria-hidden="true"></i>Принимаю заказы</span><a class="btn btn-primary btn-small" href="https://t.me/igor_k95" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-telegram"/></svg>Написать в Telegram</a>
+        <button type="button" class="menu-toggle" aria-label="Открыть меню" aria-controls="mobile-nav" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
+      </div>
+    </div>
+    <nav id="mobile-nav" class="wrap mobile-nav" aria-label="Мобильная навигация" hidden><a href="#portfolio">Портфолио</a><a href="#solutions">Возможности</a><a href="#process">Как я работаю</a><a href="#contacts">Контакты</a><a href="https://t.me/igor_k95" target="_blank" rel="noopener noreferrer">Написать в Telegram</a><span class="status"><i aria-hidden="true"></i>Принимаю заказы</span></nav>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-main">
+        <div>
+          <div class="hero-badge"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Сначала готовый макет — запуск и оплата только после проверки</div>
+          <h1 id="hero-title"><span class="line">Создаю продающие</span> <span class="line">сайты для бизнеса</span> <span class="line blue-type">за 24 часа</span> <span class="h1-detail">— с калькулятором и заявками в мессенджеры</span></h1>
+          <p class="hero-copy">Помогаю компаниям получать клиентов из поиска Яндекса и Карт без переплат за дорогой хостинг. Вы заранее видите готовый рабочий сайт со своими фото и услугами ещё до запуска.</p>
+          <div class="actions"><a class="btn btn-primary" href="https://t.me/igor_k95" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-telegram"/></svg>Обсудить проект в Telegram</a><a class="btn btn-outline" href="#portfolio">Смотреть примеры работ <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></a></div>
+        </div>
+        <figure class="portrait-stage">
+          <div class="portrait-frame"><div class="portrait-card aspect-[3/4] max-w-sm mx-auto rounded-2xl overflow-hidden border border-white/15 shadow-2xl bg-[#111827]"><img data-local="iya" src="./iya.jpg" width="1440" height="1920" fetchpriority="high" class="object-cover object-top" alt="Игорь Казаков в белой рубашке"></div>
+            <i aria-hidden="true" class="corner corner-tl"></i><i aria-hidden="true" class="corner corner-br"></i>
+            <span class="profile-location"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>г. Салават</span>
+            <div class="profile-caption"><span class="profile-code"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg></span><div><b>Игорь Казаков</b><small>Разработчик сайтов для бизнеса</small></div></div>
+          </div>
+          <figcaption class="project-stamp"><a href="#portfolio">Запущенные проекты · 07</a></figcaption>
+        </figure>
+      </div>
+      <div class="wrap trust-row"><div class="trust"><svg class="icon" aria-hidden="true"><use href="#i-server"/></svg>Без ежемесячной платы за хостинг</div><div class="trust"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Домен .ru и SSL под ключ</div><div class="trust"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>Заявки в WhatsApp, Telegram и MAX</div></div>
+    </section>
+    <section class="section wrap" id="portfolio" aria-labelledby="portfolio-title">
+      <div class="portfolio-heading">
+        <div><p class="section-label">Портфолио</p><h2 id="portfolio-title">Примеры моих работ</h2></div>
+        <div class="pills" role="group" aria-label="Категории портфолио">
+          <button class="pill" type="button" data-filter="all" aria-pressed="true">Все проекты (7)</button>
+          <button class="pill" type="button" data-filter="bath" aria-pressed="false">Бани и отдых</button>
+          <button class="pill" type="button" data-filter="medical" aria-pressed="false">Медицина</button>
+          <button class="pill" type="button" data-filter="leisure" aria-pressed="false">Развлечения и досуг</button>
+        </div>
+      </div>
+      <p class="sr-only" aria-live="polite" id="filter-status"></p>
+      <div class="projects">
+          <article class="project" data-category="bath">
+            <div class="browser-bar" aria-hidden="true"><span class="window-dots"></span>pride-salavat.ru</div>
+            <div class="shot shot-pride"><img data-local="pride" src="./pride.png" alt="Главная страница банного комплекса PRIDE" loading="lazy" decoding="async"></div>
+            <div class="project-body"><span class="project-type">Бани и отдых</span><h3>Семейный банный комплекс «PRIDE»</h3><a class="project-link" href="https://pride-salavat.ru/" target="_blank" rel="noopener noreferrer" aria-label="Открыть сайт — Семейный банный комплекс «PRIDE»">Открыть сайт</a></div>
+          </article>
+          <article class="project" data-category="bath">
+            <div class="browser-bar" aria-hidden="true"><span class="window-dots"></span>stalker01022009.github.io/magma</div>
+            <div class="shot shot-magma"><img data-local="magma" src="./magma.png" alt="Главная страница сауны МАГМА с бассейном" loading="lazy" decoding="async"></div>
+            <div class="project-body"><span class="project-type">Бани и отдых</span><h3>Сауна «МАГМА»</h3><a class="project-link" href="https://stalker01022009.github.io/magma/" target="_blank" rel="noopener noreferrer" aria-label="Открыть сайт — Сауна «МАГМА»">Открыть сайт</a></div>
+          </article>
+          <article class="project" data-category="bath">
+            <div class="browser-bar" aria-hidden="true"><span class="window-dots"></span>stalker01022009.github.io/berloga</div>
+            <div class="shot art art-berloga" aria-hidden="true"><svg aria-hidden="true" class="landscape" viewBox="0 0 400 225" preserveAspectRatio="none" fill="none" stroke="currentColor"><path d="m-20 177 72-52 57 42 98-71 95 64 58-38 61 36M-20 183l72-51 57 42 98-71 95 64 58-38 61 36M-20 190l72-50 57 42 98-71 95 64 58-38 61 36M-20 197l72-48 57 42 98-71 95 64 58-38 61 36M-20 204l72-46 57 42 98-71 95 64 58-38 61 36M-20 211l72-44 57 42 98-71 95 64 58-38 61 36M-20 218l72-42 57 42 98-71 95 64 58-38 61 36"/></svg><svg class="icon art-symbol" aria-hidden="true"><use href="#i-tree"/></svg><span class="art-title">БЕРЛОГА</span><span class="art-sub">Банный комплекс</span></div>
+            <div class="project-body"><span class="project-type">Бани и отдых</span><h3>Банный комплекс «БЕРЛОГА»</h3><a class="project-link" href="https://stalker01022009.github.io/berloga/" target="_blank" rel="noopener noreferrer" aria-label="Открыть сайт — Банный комплекс «БЕРЛОГА»">Открыть сайт</a></div>
+          </article>
+          <article class="project" data-category="bath">
+            <div class="browser-bar" aria-hidden="true"><span class="window-dots"></span>stalker01022009.github.io/banya02</div>
+            <div class="shot art art-banya" aria-hidden="true"><svg class="icon art-symbol" aria-hidden="true"><use href="#i-steam"/></svg><span class="art-title">Banya02</span><span class="art-sub">Баня</span></div>
+            <div class="project-body"><span class="project-type">Бани и отдых</span><h3>Баня «Banya02»</h3><a class="project-link" href="https://stalker01022009.github.io/banya02/" target="_blank" rel="noopener noreferrer" aria-label="Открыть сайт — Баня «Banya02»">Открыть сайт</a></div>
+          </article>
+          <article class="project" data-category="leisure">
+            <div class="browser-bar" aria-hidden="true"><span class="window-dots"></span>stalker01022009.github.io/muzloft</div>
+            <div class="shot shot-muzloft"><img data-local="muzloft" src="./muzloft.png" alt="Главная страница МУЗЛОФТА с неоновым караоке-залом" loading="lazy" decoding="async"></div>
+            <div class="project-body"><span class="project-type">Развлечения и досуг</span><h3>Караоке-лофт «МУЗЛОФТ»</h3><a class="project-link" href="https://stalker01022009.github.io/muzloft/" target="_blank" rel="noopener noreferrer" aria-label="Открыть сайт — Караоке-лофт «МУЗЛОФТ»">Открыть сайт</a></div>
+          </article>
+          <article class="project" data-category="medical">
+            <div class="browser-bar" aria-hidden="true"><span class="window-dots"></span>stalker01022009.github.io/greymed</div>
+            <div class="shot shot-greymed"><img data-local="greymed" src="./greymed.png" alt="Главная страница GreyMed с аппаратом УЗИ" loading="lazy" decoding="async"></div>
+            <div class="project-body"><span class="project-type">Медицина</span><h3>Клиника УЗИ «GreyMed»</h3><a class="project-link" href="https://stalker01022009.github.io/greymed/" target="_blank" rel="noopener noreferrer" aria-label="Открыть сайт — Клиника УЗИ «GreyMed»">Открыть сайт</a></div>
+          </article>
+          <article class="project" data-category="medical">
+            <div class="browser-bar" aria-hidden="true"><span class="window-dots"></span>stalker01022009.github.io/aibolit</div>
+            <div class="shot art art-med" aria-hidden="true"><svg class="icon art-symbol" aria-hidden="true"><use href="#i-med"/></svg><span class="art-title">Айболит</span><span class="art-sub">Медцентр и стоматология</span></div>
+            <div class="project-body"><span class="project-type">Медицина</span><h3>Медцентр и стоматология «Айболит»</h3><a class="project-link" href="https://stalker01022009.github.io/aibolit/" target="_blank" rel="noopener noreferrer" aria-label="Открыть сайт — Медцентр и стоматология «Айболит»">Открыть сайт</a></div>
+          </article>
+      </div>
+    </section>
+    <section class="section soft-section" id="solutions" aria-labelledby="solutions-title">
+      <div class="wrap">
+        <p class="section-label">Решения</p><h2 id="solutions-title">Возможности для вашего бизнеса</h2>
+        <div class="showcase" aria-labelledby="calculator-title">
+          <div class="show-copy"><p class="section-label">Живой пример</p><h3 id="calculator-title">Интерактивный калькулятор аренды зала и доп. услуг</h3><p>Гость выбирает зал, количество человек и длительность аренды. Выбранные параметры переходят в заявку на бронь.</p>
+            <button type="button" class="btn btn-outline zoom-trigger" aria-haspopup="dialog" aria-controls="calculator-dialog" disabled><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg>Увеличить пример</button>
+          </div>
+          <button type="button" class="show-visual zoom-trigger" aria-label="Увеличить скриншот калькулятора" aria-haspopup="dialog" aria-controls="calculator-dialog" disabled>
+            <canvas width="960" height="477" class="calc-preview" role="img" aria-label="Калькулятор аренды зала. Выбор зала, гостей и длительности"></canvas>
+          </button>
+          <img hidden data-local="calculeyator,calculyator" src="./calculyator.png" id="calculator-source" alt="">
+        </div>
+        <div class="feature-grid">
+          <article class="feature"><span class="tile-icon"><svg class="icon" aria-hidden="true"><use href="#i-devices"/></svg></span><h3>Продающий сайт под ключ (ПК + смартфон)</h3><p>Соберу сайт под вашу нишу с фотогалереей, слайдерами и описанием услуг. Страницы быстро загружаются и удобно читаются с телефона.</p></article>
+          <article class="feature"><span class="tile-icon"><svg class="icon" aria-hidden="true"><use href="#i-calc"/></svg></span><h3>Интерактивные калькуляторы и живой поиск</h3><p>Клиенты сами рассчитывают стоимость по часам, гостям, площади или услугам, а вы получаете готовую заявку.</p></article>
+          <article class="feature"><span class="tile-icon"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg></span><h3>Заявки напрямую в WhatsApp, Telegram и MAX</h3><p>По нажатию на кнопку открывается чат. Параметры бронирования и результат расчёта уже подставлены в сообщение.</p></article>
+          <article class="feature"><span class="tile-icon"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg></span><h3>Онлайн-запись через сервис DIKIDI</h3><p>Клиент видит свободное время и сам выбирает мастера, врача или зал в привычной системе бронирования.</p></article>
+          <article class="feature"><span class="tile-icon"><svg class="icon" aria-hidden="true"><use href="#i-table"/></svg></span><h3>Автоматизация учёта в Яндекс Таблицу</h3><p>Каждая заявка с сайта автоматически попадает в вашу Яндекс Таблицу. Копия приходит в мессенджер.</p></article>
+          <article class="feature"><span class="tile-icon"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg></span><h3>Яндекс Карты, 2ГИС и запуск рекламы</h3><p>Добавлю сайт и кнопку записи в карточки на Картах, подключу домен .ru с SSL-защитой и настрою рекламу в Яндексе.</p></article>
+        </div>
+      </div>
+    </section>
+    <section class="section wrap" id="process" aria-labelledby="process-title">
+      <p class="section-label">Как я работаю</p><h2 id="process-title">Как мы запускаем ваш сайт<br>— 4 простых шага</h2>
+      <ol class="steps">
+          <li class="step"><span class="step-n" aria-hidden="true">01</span><h3>Знакомство и сбор данных</h3><p>Обсудим вашу задачу. Вы пришлёте фото, контакты и список услуг.</p></li>
+          <li class="step"><span class="step-n" aria-hidden="true">02</span><h3>Готовый прототип за 24 часа</h3><p>Вы получите ссылку и сможете проверить сайт на телефоне и компьютере.</p></li>
+          <li class="step"><span class="step-n" aria-hidden="true">03</span><h3>Правки и настройка домена</h3><p>Учту ваши замечания, подключу домен и проверю отправку заявок.</p></li>
+          <li class="step"><span class="step-n" aria-hidden="true">04</span><h3>Запуск и привязка к Картам</h3><p>Опубликую сайт и добавлю ссылки в карточки вашего бизнеса.</p></li>
+      </ol>
+    </section>
+    <section class="section soft-section" id="contacts" aria-labelledby="contacts-title">
+      <div class="wrap contact-grid">
+        <div><p class="section-label">Контакты</p><h2 id="contacts-title">Обсудим ваш проект?</h2>
+          <p class="contact-intro">Расскажите, чем занимается ваш бизнес и что должен уметь сайт. Можно написать напрямую или собрать сообщение в форме.</p>
+          <a class="contact-link" href="https://t.me/igor_k95" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-telegram"/></svg>@igor_k95</a>
+          <a class="contact-link" href="https://wa.me/79191546258" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>+7 (919) 154-62-58</a>
+          <p class="place"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span>г. Салават<br>Работаю по Башкортостану и всей России</span></p>
+        </div>
+        <form class="form" id="message-form">
+          <h3>Быстрое сообщение</h3>
+          <div class="fields">
+            <label for="visitor-name">Ваше имя<input id="visitor-name" name="name" autocomplete="given-name" maxlength="80" placeholder="Например, Анна" required></label>
+            <label for="business">Сфера бизнеса<input id="business" name="business" maxlength="160" placeholder="Например, банный комплекс" required></label>
+          </div>
+          <fieldset><legend>Нужные функции</legend>
+            <div class="checks">
+                <label class="choice"><input type="checkbox" name="features" value="Калькулятор"><span>Калькулятор</span></label>
+                <label class="choice"><input type="checkbox" name="features" value="Онлайн-запись"><span>Онлайн-запись</span></label>
+                <label class="choice"><input type="checkbox" name="features" value="Заявки в мессенджеры"><span>Заявки в мессенджеры</span></label>
+                <label class="choice"><input type="checkbox" name="features" value="Живой поиск"><span>Живой поиск</span></label>
+                <label class="choice"><input type="checkbox" name="features" value="Яндекс Таблица"><span>Яндекс Таблица</span></label>
+                <label class="choice"><input type="checkbox" name="features" value="Карты и реклама"><span>Карты и реклама</span></label>
+            </div>
+          </fieldset>
+          <div class="actions">
+            <button class="btn btn-primary" type="submit" name="channel" value="telegram"><svg class="icon" aria-hidden="true"><use href="#i-telegram"/></svg>Отправить в Telegram</button>
+            <button class="btn btn-outline" type="submit" name="channel" value="whatsapp"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>Отправить в WhatsApp</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+  <footer class="footer wrap">© 2026 Игорь Казаков <span>•</span> Разработка сайтов для бизнеса <span>•</span> <a href="https://t.me/igor_k95" target="_blank" rel="noopener noreferrer">Telegram: @igor_k95</a></footer>
+  <dialog id="calculator-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-head"><h2 id="dialog-title">Калькулятор аренды зала</h2><button type="button" id="close-dialog" aria-label="Закрыть пример" autofocus><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+    <canvas width="960" height="477" class="calc-preview" role="img" aria-label="Увеличенный фрагмент калькулятора с параметрами бронирования"></canvas>
+  </dialog>
+  <script>
+    (() => {
+      'use strict';
+
+      // Start with the declared local file, then try the other names and extensions.
+      function resolveLocalImage(img, onReady, onMissing) {
+        const names = img.dataset.local.split(',');
+        const extensions = ['jpg', 'jpeg', 'png', 'webp'];
+        const candidates = names.flatMap(name => extensions.map(ext => './' + name + '.' + ext));
+        const remaining = candidates.filter(path => path !== img.getAttribute('src'));
+
+        function cleanup() {
+          img.removeEventListener('load', loaded);
+          img.removeEventListener('error', retry);
+        }
+        function loaded() {
+          cleanup();
+          if (onReady) onReady(img);
+        }
+        function retry() {
+          const next = remaining.shift();
+          if (next) {
+            img.src = next;
+            return;
+          }
+          cleanup();
+          img.hidden = true;
+          if (onMissing) {
+            onMissing();
+          } else {
+            const note = document.createElement('p');
+            note.className = 'fallback';
+            note.textContent = img.alt;
+            img.after(note);
+          }
+        }
+        img.addEventListener('load', loaded);
+        img.addEventListener('error', retry);
+        if (img.complete) {
+          if (img.naturalWidth) loaded();
+          else retry();
+        }
+      }
+
+      const zoomButtons = document.querySelectorAll('.zoom-trigger');
+      function drawCalculatorPreview(source) {
+        // Crop the actual interface into a detail view of the booking controls.
+        // Normalized coordinates keep both preview sizes in sync with the local capture.
+        const scaleX = source.naturalWidth / 1341;
+        const scaleY = source.naturalHeight / 618;
+        for (const canvas of document.querySelectorAll('.calc-preview')) {
+          canvas.width = 992;
+          canvas.height = 542;
+          const ctx = canvas.getContext('2d');
+          ctx.setTransform(canvas.width / 740, 0, 0, canvas.height / 404, 0, 0);
+          ctx.fillStyle = '#09090b';
+          ctx.fillRect(0, 0, 740, 404);
+          function slice(x, y, w, h, dx, dy, dw, dh) {
+            ctx.drawImage(source, x * scaleX, y * scaleY, w * scaleX, h * scaleY, dx, dy, dw, dh);
+          }
+          slice(106, 64, 782, 51, 15, 17, 701, 46);     // Heading
+          slice(106, 133, 716, 182, 12, 78, 716, 182);  // Rooms and party sizes
+          slice(106, 335, 716, 16, 12, 260, 716, 16);   // Lower edge of the controls
+          slice(106, 504, 716, 112, 12, 276, 716, 112);  // Duration
+        }
+        zoomButtons.forEach(button => { button.disabled = false; });
+      }
+      function hideUnavailablePreview() {
+        document.querySelector('.showcase').hidden = true;
+      }
+      document.querySelectorAll('img[data-local]').forEach(img => {
+        if (img.id === 'calculator-source') {
+          resolveLocalImage(img, drawCalculatorPreview, hideUnavailablePreview);
+        } else {
+          resolveLocalImage(img);
+        }
+      });
+
+      const filters = document.querySelectorAll('[data-filter]');
+      const projects = document.querySelectorAll('.project');
+      for (const filter of filters) {
+        filter.addEventListener('click', () => {
+          filters.forEach(button => button.setAttribute('aria-pressed', String(button === filter)));
+          let visible = 0;
+          for (const project of projects) {
+            project.hidden = filter.dataset.filter !== 'all' && project.dataset.category !== filter.dataset.filter;
+            if (!project.hidden) visible++;
+          }
+          document.getElementById('filter-status').textContent = 'Показано проектов: ' + visible;
+        });
+      }
+
+      const toggle = document.querySelector('.menu-toggle');
+      const mobileNav = document.getElementById('mobile-nav');
+      function setMenu(open) {
+        toggle.setAttribute('aria-expanded', String(open));
+        toggle.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+        toggle.querySelector('use').setAttribute('href', open ? '#i-close' : '#i-menu');
+        mobileNav.hidden = !open;
+      }
+      toggle.addEventListener('click', () => setMenu(mobileNav.hidden));
+      mobileNav.addEventListener('click', event => {
+        if (event.target.closest('a')) setMenu(false);
+      });
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && !mobileNav.hidden) {
+          setMenu(false);
+          toggle.focus();
+        }
+      });
+      window.matchMedia('(min-width: 821px)').addEventListener('change', event => {
+        if (event.matches) setMenu(false);
+      });
+
+      const dialog = document.getElementById('calculator-dialog');
+      for (const button of zoomButtons) {
+        button.addEventListener('click', () => {
+          dialog.showModal();
+          document.body.classList.add('dialog-open');
+        });
+      }
+      document.getElementById('close-dialog').addEventListener('click', () => dialog.close());
+      dialog.addEventListener('close', () => document.body.classList.remove('dialog-open'));
+      dialog.addEventListener('click', event => {
+        if (event.target !== dialog) return;
+        const bounds = dialog.getBoundingClientRect();
+        if (event.clientX < bounds.left || event.clientX > bounds.right ||
+            event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
+      });
+
+      const form = document.getElementById('message-form');
+      form.addEventListener('input', event => {
+        if (event.target.matches('input[type=text], input:not([type])')) event.target.setCustomValidity('');
+      });
+      form.addEventListener('submit', event => {
+        event.preventDefault();
+        const name = form.elements.namedItem('name');
+        const business = form.elements.namedItem('business');
+        for (const field of [name, business]) {
+          if (!field.value.trim()) {
+            field.setCustomValidity('Заполните это поле.');
+            field.reportValidity();
+            return;
+          }
+        }
+        const features = new FormData(form).getAll('features');
+        const lines = [
+          'Здравствуйте, Игорь! Меня зовут ' + name.value.trim() + '.',
+          'Сфера бизнеса: ' + business.value.trim() + '.',
+          features.length ? 'Нужные функции: ' + features.join(', ') + '.' : 'Хочу обсудить функции сайта.',
+          'Расскажите, пожалуйста, с чего начнём?'
+        ];
+        const channel = event.submitter?.value === 'whatsapp' ? 'https://wa.me/79191546258' : 'https://t.me/igor_k95';
+        const url = new URL(channel);
+        url.searchParams.set('text', lines.join('\n'));
+        window.open(url.href, '_blank', 'noopener,noreferrer');
+      });
+    })();
+  </script>
+</body>
+</html>
