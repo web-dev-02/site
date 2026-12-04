@@ -5,7 +5,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b0f19">
-  <meta name="description" content="Игорь Казаков — разработчик сайтов для бизнеса в Салавате и по всей России. Примеры работ, интерактивные калькуляторы, онлайн-запись и заявки в мессенджеры.">
+  <meta name="description" content="Игорь Казаков — разработчик сайтов для бизнеса. Работаю онлайн по всей России. Примеры работ, интерактивные калькуляторы, онлайн-запись и заявки в мессенджеры.">
   <title>Игорь Казаков — разработка сайтов для бизнеса</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e2036'/%3E%3Cpath d='M16 15v34m13-34v34m17-34L30 32l18 17' fill='none' stroke='%2338bdf8' stroke-width='5'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -87,10 +87,7 @@
     .corner { position: absolute; width: 33px; height: 33px; pointer-events: none; border-color: #46c0ff; border-style: solid; opacity: .8; border-width: 0 }
     .corner-tl { left: -7px; top: -7px; border-width: 2px 0 0 2px; border-top-left-radius: 22px }
     .corner-br { right: -7px; bottom: -7px; border-width: 0 2px 2px 0; border-bottom-right-radius: 22px }
-    .profile-location, .profile-caption { position: absolute; display: flex; align-items: center; backdrop-filter: blur(14px) }
-    .profile-location { top: .95rem; right: .95rem; gap: .32rem; padding: .28rem .56rem; border: 1px solid #ffffff24; background: #0a1626bc; border-radius: 100px; color: #d3dfed; font-size: .75rem }
-    .profile-location .icon { color: #75d1ff }
-    .profile-caption { bottom: 1.1rem; left: -1.15rem; gap: .7rem; border: 1px solid #7094b857; background: linear-gradient(110deg,#192b40ef,#101d30e8); border-radius: 11px; padding: .7rem .95rem; box-shadow: 0 8px 26px #0005 }
+    .profile-caption { position: absolute; display: flex; align-items: center; backdrop-filter: blur(14px); bottom: 1.1rem; left: -1.15rem; gap: .7rem; border: 1px solid #7094b857; background: linear-gradient(110deg,#192b40ef,#101d30e8); border-radius: 11px; padding: .7rem .95rem; box-shadow: 0 8px 26px #0005 }
     .profile-code { width: 36px; height: 36px; display: grid; place-items: center; background: #16344a; border: 1px solid #2a5673; border-radius: 8px; color: var(--blue) }
     .profile-caption b, .profile-caption small { display: block }
     .profile-caption b { font: 700 .96rem/1.45 var(--heading); letter-spacing: -.035em }
@@ -161,8 +158,7 @@
     .contact-link { width: fit-content; gap: .7rem; margin: .65rem 0; font-weight: 600 }
     .contact-link .icon { color: #63caff }
     .contact-link:hover { color: #8edaff }
-    .place { display: flex; gap: .65rem; align-items: start; color: var(--muted); font-size: .91rem; margin-top: 1.25rem }
-    .place .icon { margin-top: .18rem }
+    .work-format { color: var(--muted); font-size: .91rem; margin-top: 1.25rem }
     .form { padding: clamp(1.1rem,2.5vw,2rem); background: var(--panel); border: 1px solid #2b394b; border-radius: 15px }
     .form h3 { margin: 0 0 1.15rem; font-size: 1.25rem }
     .fields { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem }
@@ -298,7 +294,6 @@
         <figure class="portrait-stage">
           <div class="portrait-frame"><div class="portrait-card aspect-[3/4] max-w-sm mx-auto rounded-2xl overflow-hidden border border-white/15 shadow-2xl bg-[#111827]"><img data-local="iya" src="./iya.jpg" width="1440" height="1920" fetchpriority="high" class="object-cover object-top" alt="Игорь Казаков в белой рубашке"></div>
             <i aria-hidden="true" class="corner corner-tl"></i><i aria-hidden="true" class="corner corner-br"></i>
-            <span class="profile-location"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>г. Салават</span>
             <div class="profile-caption"><span class="profile-code"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg></span><div><b>Игорь Казаков</b><small>Разработчик сайтов для бизнеса</small></div></div>
           </div>
           <figcaption class="project-stamp"><a href="#portfolio">Запущенные проекты · 07</a></figcaption>
@@ -392,7 +387,7 @@
           <p class="contact-intro">Расскажите, чем занимается ваш бизнес и что должен уметь сайт. Можно написать напрямую или собрать сообщение в форме.</p>
           <a class="contact-link" href="https://t.me/igor_k95" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-telegram"/></svg>@igor_k95</a>
           <a class="contact-link" href="https://wa.me/79191546258" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>+7 (919) 154-62-58</a>
-          <p class="place"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span>г. Салават<br>Работаю по Башкортостану и всей России</span></p>
+          <p class="work-format">Работаю онлайн по всей России • Запуск за 24 часа</p>
         </div>
         <form class="form" id="message-form">
           <h3>Быстрое сообщение</h3>
